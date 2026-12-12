@@ -1,0 +1,120 @@
+﻿<Window x:Class="MathSMOCalc.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:MathSMOCalc"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <StackPanel Grid.Column="0">
+            <TextBlock Text="Модель СМО:" ToolTip="Выберите модель из выпадающего списка"/>
+            <ComboBox x:Name="ModelCb">
+                <ComboBoxItem Content="Одноканальная с отказом в обслуживании"/>
+                <ComboBoxItem Content="Одноканальная с ограниченной длиной в очереди"/>
+                <ComboBoxItem Content="Одноканальная с неограниченной очередью"/>
+                <ComboBoxItem Content="Многоканальная с отказом в обслуживании"/>
+                <ComboBoxItem Content="Многоканальная с ограниченной длиной в очереди"/>
+                <ComboBoxItem Content="Многоканальная с неограниченной очередью"/>
+            </ComboBox>
+            <WrapPanel x:Name="ChanCountWp">
+                <WrapPanel.Style>
+                    <Style TargetType="WrapPanel">
+                        <Setter Property="Visibility" Value="Collapsed"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding SelectedIndex, ElementName=ModelCb}" Value="3">
+                                <Setter Property="Visibility" Value="Visible"/>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding SelectedIndex, ElementName=ModelCb}" Value="4">
+                                <Setter Property="Visibility" Value="Visible"/>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding SelectedIndex, ElementName=ModelCb}" Value="5">
+                                <Setter Property="Visibility" Value="Visible"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </WrapPanel.Style>
+                <TextBlock Text="Количество каналов (устройств): n = " />
+                <TextBox x:Name="ChanCountTb" Text="2" Width="50"/>
+            </WrapPanel>
+
+            <WrapPanel x:Name="QueueLengthWp">
+                <WrapPanel.Style>
+                    <Style TargetType="WrapPanel">
+                        <Setter Property="Visibility" Value="Collapsed"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding SelectedIndex, ElementName=ModelCb}" Value="1">
+                                <Setter Property="Visibility" Value="Visible"/>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding SelectedIndex, ElementName=ModelCb}" Value="4">
+                                <Setter Property="Visibility" Value="Visible"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </WrapPanel.Style>
+                <TextBlock Text="Длина очереди: m = " />
+                <TextBox x:Name="QueueLengthTb" Text="1" Width="50"/>
+            </WrapPanel>
+
+            <WrapPanel x:Name="QueueListCountWp">
+                <WrapPanel.Style>
+                    <Style TargetType="WrapPanel">
+                        <Setter Property="Visibility" Value="Collapsed"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding SelectedIndex, ElementName=ModelCb}" Value="2">
+                                <Setter Property="Visibility" Value="Visible"/>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding SelectedIndex, ElementName=ModelCb}" Value="5">
+                                <Setter Property="Visibility" Value="Visible"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </WrapPanel.Style>
+                <TextBlock Text="Число заявок в очереди: m = " />
+                <TextBox x:Name="QueueListCountTb" Text="0" Width="50"/>
+            </WrapPanel>
+
+            <WrapPanel >
+                <TextBlock Text="Интенсивность потока заявок λ:" />
+                <TextBox x:Name="LambdaTb" Text="1" />
+                <TextBlock Text="заявок в"/>
+
+                <ComboBox x:Name="LambdaUnitCb"  SelectedIndex="0">
+                    <ComboBoxItem Content="мин"/>
+                    <ComboBoxItem Content="ч"/>
+                    <ComboBoxItem Content="сутки"/>
+                </ComboBox>
+            </WrapPanel>
+            <WrapPanel>
+                <TextBlock Text="Интенсивность потока обслуживания μ:"/>
+                <TextBox x:Name="MuTb" Text="0"/>
+                <TextBlock Text="или tобс =" />
+                <TextBox x:Name="TObscTb" Text="0"/>
+                <ComboBox x:Name="MuUnitCb" SelectedIndex="0">
+                    <ComboBoxItem Content="мин"/>
+                    <ComboBoxItem Content="ч"/>
+                    <ComboBoxItem Content="сутки"/>
+                </ComboBox>
+            </WrapPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Button x:Name="ClearBtn" Content="Очистить" Click="ClearBtn_Click" Background="Red" Foreground="White" />
+                <Button x:Name="CalcBtn" Content="Рассчитать" Click="CalcBtn_Click" Background="Blue" Foreground="White"/>
+            </StackPanel>
+            <Button x:Name="ExcelBtn" Content="Выгрузить в Excel" Click="ExcelBtn_Click" Background="Green"  Foreground="White"/>
+
+        </StackPanel>
+        <GroupBox Grid.Column="1" Margin="10" Header="Результаты расчета:">
+            <DataGrid x:Name="ResultsDg" Grid.Row="1" AutoGenerateColumns="False">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Параметр" Binding="{Binding Name}" Width="1*"/>
+                    <DataGridTextColumn Header="Обозначение" Binding="{Binding Code}" Width="1*"/>
+                    <DataGridTextColumn Header="Значение" Binding="{Binding Value, StringFormat={}{0:F4}}" Width="1*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </GroupBox>
+    </Grid>
+</Window>
